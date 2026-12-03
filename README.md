@@ -44,9 +44,9 @@ graph TD
     site --> api
     site_ai --> api
     site_ai --> adk
+    site_ai --> redis
 
     adk --> api
-    adk --> redis
 
     bot --> api
     bot --> redis
