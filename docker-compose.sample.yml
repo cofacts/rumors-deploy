@@ -127,7 +127,8 @@ services:
       # Background runs (cofacts/ai#213): a chat turn keeps running after the
       # browser tab closes, and every window of a session sees it live. Uses
       # the `redis` service shared with rumors-line-bot; all keys are prefixed
-      # `cofacts-ai:` and expire. Remove to turn background runs off.
+      # `cofacts-ai:` and expire. Required: without it the chat answers 503
+      # ("service unavailable") to every message.
       - REDIS_URL=redis://redis:6379
     depends_on:
       adk:
