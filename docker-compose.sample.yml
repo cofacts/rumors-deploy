@@ -124,9 +124,16 @@ services:
       - ADK_URL=http://adk:8000
       - PUBLIC_URL=http://localhost:3000
       - COFACTS_API_URL=http://api:5000
+      # Background runs (cofacts/ai#213): a chat turn keeps running after the
+      # browser tab closes, and every window of a session sees it live. Uses
+      # the `redis` service shared with rumors-line-bot; all keys are prefixed
+      # `cofacts-ai:` and expire. Remove to turn background runs off.
+      - REDIS_URL=redis://redis:6379
     depends_on:
       adk:
         condition: service_healthy
+      redis:
+        condition: service_started
 
 networks:
   # For services that fetch untrusted, user-submitted URLs (url-resolver).
